@@ -1,16 +1,34 @@
-# BookMatch 1.0
+# BookMatch
 
-Discover books, rate them and keep a private reading library. Django renders the pages, PostgreSQL stores reader state and scikit-learn ranks the catalog. No API key or remote ML service is needed.
+**A personalized book discovery app built with Django, PostgreSQL and scikit-learn.** Pick a few books you love, explore a ranked shelf, and see which authors and genres connect each suggestion to your reading history.
 
-## Run this workspace
+![BookMatch's featured artwork for Dune, showing a traveler on a desert ridge at sunset](static/desert.jpg)
 
-From the project directory on this Mac, run `./run-local.sh` when the server is stopped. Open [BookMatch](http://127.0.0.1:8000/) and choose **Sign in → Create account**. Choose a genre and at least three books. Try liking Dune, viewing Dune Messiah, then marking it read. It should leave discovery while remaining searchable.
+[Quick start](#quick-start-on-macos) · [Recommendation engine](#how-recommendations-work) · [Import books](#import-and-provenance) · [Tests](#run-the-tests) · [Roadmap](ROADMAP.md)
 
-The existing setup uses Python 3.14, PostgreSQL 18 and a project-local database in .pgdata. The launch script starts that database if stopped. It listens only through a socket inside the private data directory on port 55439 and trusts local connections there. Keep this directory private. Stop Django with Control-C and the project database with `pg_ctl -D .pgdata stop`. Use the same macOS account and project path. The existing system database is separate.
+## What you can do
 
-## Fresh install on macOS
+- **Personalize your home page.** Choose at least one genre and three books when you sign up. Adjust your favorite genres from your profile.
+- **Explore 32 starter books.** Search by title or author, filter by genre and year, and open a book to see a synopsis and similar titles.
+- **Build a private library.** Move books between Want to Read, Currently Reading and Already Read. Mark favorites independently of reading progress.
+- **Shape future suggestions.** Like, dislike or rate a book from one to five stars. The next page request uses your latest feedback.
 
-Use this section for a fresh checkout. If you already have PostgreSQL, use its tools and an administrator role for database creation. Otherwise install Homebrew first, then run the following in the project root.
+## A recommendation you can trace
+
+Imagine a reader whose only signal is a like for *Dune*. With the starter catalog, *Dune Messiah* ranks first among new recommendations. Both books share Frank Herbert, science fiction and terms such as “desert” and “empire”. Mark *Dune Messiah* as read and it disappears from discovery while remaining in the library and search results.
+
+You can reproduce the ranking in [the recommendation tests](tests/test_bookmatch.py). The example isolates one signal. A real reader's other preferences can change the order.
+
+## Quick start on macOS
+
+Tested with Python 3.14 and PostgreSQL 18. No external ML service or API key is required. The following commands assume Git and Homebrew are installed. If you already run PostgreSQL, skip its installation and service startup and use an administrator role for database creation.
+
+```sh
+git clone https://github.com/shohruhsayfullayev/BookMatch.git
+cd BookMatch
+```
+
+### 1. Install dependencies and create the database
 
 ```sh
 brew install python@3.14 postgresql@18
@@ -26,7 +44,11 @@ chmod 600 .env
 python -c 'import secrets; print(secrets.token_hex(48))'
 ```
 
-Edit .env locally. Set SECRET_KEY to the generated value and PGPASSWORD to the password you selected. Use shell-safe single quotes around values. Adjust host and port if needed. Only source environment files you control. The development role needs CREATEDB for Django's disposable test database. Use a separate less privileged role for deployment.
+### 2. Configure your environment
+
+Edit `.env` locally. Set SECRET_KEY to the generated value and PGPASSWORD to the password you selected. Use shell-safe single quotes around values. Adjust host and port if needed. Only source environment files you control. The development role needs CREATEDB for Django's disposable test database. Use a separate less privileged role for deployment.
+
+### 3. Load the catalog and start Django
 
 ```sh
 source .env
@@ -37,9 +59,26 @@ python manage.py test
 ./run-local.sh
 ```
 
+Open [BookMatch](http://127.0.0.1:8000/) and select **Sign in → Create account**. Press Control-C to stop Django. Run `./run-local.sh` again to restart it with PostgreSQL running.
+
 In each new terminal, activate .venv and source .env from the project root before management commands. If authentication fails, check `psql -d "$PGDATABASE" -c 'select current_user'` after loading the environment. If port 8000 is occupied, run `python manage.py runserver 127.0.0.1:8001` with PostgreSQL running.
 
-## Code and data
+## Project architecture
+
+The [Django views](books/views.py) assemble the shelves. The [catalog service](recommendations/service.py) loads reading preferences, applies exclusions and explains results. The [ranking engine](recommendations/engine.py) receives plain text and numbers, so you can experiment with the math without starting Django.
+
+```mermaid
+flowchart LR
+    CSV[Book CSV] --> Import[Pandas importer] --> DB[(PostgreSQL)]
+    DB --> Catalog[Book features] --> Index[TF-IDF vectors]
+    DB --> Preferences[Reader feedback and genres]
+    Index --> Profile[Reader vector]
+    Preferences --> Profile
+    Profile --> Rank[Cosine ranking]
+    Index --> Rank
+    Rank --> Filter[Remove read and disliked books] --> Home[Personalized shelves]
+```
+
 
 | Directory | Responsibility |
 | --- | --- |
@@ -68,6 +107,21 @@ Use UTF-8 CSV with required isbn, title and author. Optional columns are year, g
 
 ## How recommendations work
 
+TF-IDF gives a term more weight when it appears frequently in one book but rarely across the catalog. Cosine similarity then measures how closely the book's features align with the reader's interests.
+
+| Reader action | Contribution to the book's weight |
+| --- | --- |
+| Like | +1 |
+| Favorite | +1 |
+| Rate 1, 2, 3, 4 or 5 stars | −1, −0.5, 0, +0.5 or +1 |
+| Dislike | Overrides other signals with −1 and excludes the book |
+| Mark as read | Excludes the book while retaining its rating as evidence |
+
+For example, a like and a four-star rating give a combined weight of **1.5**. A cosine score of **0.72** describes vector alignment. It does **not** mean a 72% chance of enjoying the book.
+
+### Calculation
+
+
 1. Build a document per book. Repeat the author token three times, each genre token four times and keywords twice. Include the description once. These are adjustable heuristics.
 2. Compute sparse TF-IDF vectors. For term t in book i the raw value is count(t,i) × [1 + ln((1 + N)/(1 + df(t)))]. N counts books and df counts documents containing t. Normalize each row to unit length to obtain xᵢ. Transform preferred genre tokens using the same vocabulary to get g.
 3. A dislike sets wᵢ = −1. Otherwise wᵢ = like + favorite + (stars − 3)/2. Like and favorite are binary and missing stars contribute zero. Thus a five-star book contributes +1 before other feedback.
@@ -76,8 +130,35 @@ Use UTF-8 CSV with required isbn, title and author. Optional columns are year, g
 
 Only the catalog index is cached, keyed by document content. Each new request recalculates the reader vector. Sparse matrix operations avoid building an N × N table. Home and detail still load all book features per request. Benchmark before scaling. Search is paginated and onboarding shows up to 100 books.
 
-## Changing the app
+## Run the tests
+
+With the virtual environment active and `.env` loaded, run these checks before pushing changes.
+
+```sh
+python manage.py check
+python manage.py makemigrations --check
+python manage.py test
+```
+
+The suite covers authentication, onboarding, search, shelf privacy, ratings, import cleanup, cold starts, cosine similarity and discovery exclusions. Django creates and removes a separate test database.
+
+## Daily development
+
+Start with a small change from the [roadmap](ROADMAP.md). Run the checks above, review the diff, then stage only the files you intend to share. For example, after changing the ranking engine and its tests:
+
+```sh
+git status
+git diff
+git add recommendations/engine.py tests/test_bookmatch.py
+git diff --staged
+git commit -m "feat: tune genre weights and test recommendation order"
+git push
+```
+
+## Extending the app
 
 For a new feedback signal, first write a test in tests/test_bookmatch.py. Add the field and constraint in interactions/models.py, run `python manage.py makemigrations interactions` and `python manage.py migrate`, then update the POST handler, template and service weight function. To experiment with another algorithm, preserve the service's ordered book IDs and replace the scoring call in recommendations/service.py. Compare against the existing tests before changing the UI.
 
-Run `python manage.py test`, `python manage.py check` and `python manage.py makemigrations --check`. The suite creates and destroys a separate test database. Keep .env, .venv and .pgdata out of Git. For public deployment disable DEBUG, configure allowed hosts and HTTPS, collect and serve static files, use a production application server, review cover usage and run `python manage.py check --deploy`.
+### Deployment notes
+
+Keep .env, .venv and .pgdata out of Git. For public deployment disable DEBUG, configure allowed hosts and HTTPS, collect and serve static files, use a production application server, review cover usage and run `python manage.py check --deploy`.
