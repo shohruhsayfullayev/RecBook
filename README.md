@@ -1,0 +1,83 @@
+# BookMatch 1.0
+
+Discover books, rate them and keep a private reading library. Django renders the pages, PostgreSQL stores reader state and scikit-learn ranks the catalog. No API key or remote ML service is needed.
+
+## Run this workspace
+
+From the project directory on this Mac, run `./run-local.sh` when the server is stopped. Open [BookMatch](http://127.0.0.1:8000/) and choose **Sign in → Create account**. Choose a genre and at least three books. Try liking Dune, viewing Dune Messiah, then marking it read. It should leave discovery while remaining searchable.
+
+The existing setup uses Python 3.14, PostgreSQL 18 and a project-local database in .pgdata. The launch script starts that database if stopped. It listens only through a socket inside the private data directory on port 55439 and trusts local connections there. Keep this directory private. Stop Django with Control-C and the project database with `pg_ctl -D .pgdata stop`. Use the same macOS account and project path. The existing system database is separate.
+
+## Fresh install on macOS
+
+Use this section for a fresh checkout. If you already have PostgreSQL, use its tools and an administrator role for database creation. Otherwise install Homebrew first, then run the following in the project root.
+
+```sh
+brew install python@3.14 postgresql@18
+export PATH="$(brew --prefix postgresql@18)/bin:$PATH"
+brew services start postgresql@18
+python3.14 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+createuser --createdb --pwprompt bookmatch
+createdb --owner=bookmatch bookmatch
+cp .env.example .env
+chmod 600 .env
+python -c 'import secrets; print(secrets.token_hex(48))'
+```
+
+Edit .env locally. Set SECRET_KEY to the generated value and PGPASSWORD to the password you selected. Use shell-safe single quotes around values. Adjust host and port if needed. Only source environment files you control. The development role needs CREATEDB for Django's disposable test database. Use a separate less privileged role for deployment.
+
+```sh
+source .env
+python manage.py migrate
+python manage.py import_books
+python manage.py check
+python manage.py test
+./run-local.sh
+```
+
+In each new terminal, activate .venv and source .env from the project root before management commands. If authentication fails, check `psql -d "$PGDATABASE" -c 'select current_user'` after loading the environment. If port 8000 is occupied, run `python manage.py runserver 127.0.0.1:8001` with PostgreSQL running.
+
+## Code and data
+
+| Directory | Responsibility |
+| --- | --- |
+| config | Settings, middleware, routing, WSGI and ASGI |
+| accounts | Registration, onboarding, profile and favorite genres |
+| books | Search, detail, homepage composition and import command |
+| interactions | Authenticated POST updates and private shelves |
+| recommendations | Pure vector math in engine.py and ORM integration in service.py |
+| templates, static | HTML fragments, responsive CSS, JavaScript and artwork |
+| data, tests | Starter CSV and automated regression suite |
+
+Django's User has one optional Profile linked to many Genre records. Book has a unique ISBN-13 and a many-to-many genre relation. Feedback has one row per reader and book. Database checks restrict ratings to 1–5 or null, opinions to −1/0/1 and shelves to the supported values. Favorites are independent, so a favorite can also be currently reading. Changing shelves preserves ratings. Displayed averages use only local star ratings. Writes require authentication and CSRF protection.
+
+## Import and provenance
+
+The 32 English-language starter titles were matched by ISBN through the [Open Library Search API](https://openlibrary.org/dev/docs/api/search). The CSV includes work paths for auditing, for example [Dune](https://openlibrary.org/works/OL893414W). Work-level rating counts are snapshots. To check one, request [the ISBN record](https://openlibrary.org/search.json?isbn=9780441172719&fields=key,title,author_name,first_publish_year,ratings_count). English titles, original publication years, short summaries, genres and keywords were curated separately. Years describe the work and may differ from the edition or Open Library's earliest recorded year. Meditations has no single reliable original publication year here.
+
+Local development has a disposable, Git-ignored cover cache obtained by ISBN using Open Library with an Amazon image fallback. Some scans include library stickers. Fresh checkouts and production use the [Open Library Covers API](https://openlibrary.org/dev/docs/api/covers) directly. Missing covers show the title. Use cover IDs when available and respect API limits. The desert scene is original generated artwork.
+
+```sh
+python manage.py import_books data/starter.csv
+python manage.py import_books /path/to/more-books.csv
+```
+
+Use UTF-8 CSV with required isbn, title and author. Optional columns are year, genres (pipe-separated), keywords, description, ratings_count and cover_id. The work column is provenance only. Map Open Library exports into this schema before importing. Use a full row for updates since omitted optional values reset. Pandas reads 500 rows per transaction. The first valid occurrence of each normalized ISBN wins. The importer checks ISBN-13 checksums, skips missing identities, collapses whitespace, merges common genre aliases and leaves unavailable years null. Upserts preserve feedback. Different ISBNs for one work remain distinct. For large sources prefer [Open Library data dumps](https://openlibrary.org/developers/dumps).
+
+## How recommendations work
+
+1. Build a document per book. Repeat the author token three times, each genre token four times and keywords twice. Include the description once. These are adjustable heuristics.
+2. Compute sparse TF-IDF vectors. For term t in book i the raw value is count(t,i) × [1 + ln((1 + N)/(1 + df(t)))]. N counts books and df counts documents containing t. Normalize each row to unit length to obtain xᵢ. Transform preferred genre tokens using the same vocabulary to get g.
+3. A dislike sets wᵢ = −1. Otherwise wᵢ = like + favorite + (stars − 3)/2. Like and favorite are binary and missing stars contribute zero. Thus a five-star book contributes +1 before other feedback.
+4. Compute p = g + Σ(wᵢ xᵢ) / max(1, Σ|wᵢ|). Score each book by (p · xᵢ) / (‖p‖ ‖xᵢ‖). Scores range from −1 to 1 and measure directional similarity. They provide no calibrated probability of enjoyment. Similar books use pairwise cosine against the selected title.
+5. With no usable profile, order by Open Library rating count plus the number of local ratings. This also breaks ties. Exclude read and disliked books from discovery. The main personalized shelf also skips positive examples. The first featured slot is an editorial Dune selection when eligible. The other slots follow the ranking. Explanations highlight overlapping genres or authors.
+
+Only the catalog index is cached, keyed by document content. Each new request recalculates the reader vector. Sparse matrix operations avoid building an N × N table. Home and detail still load all book features per request. Benchmark before scaling. Search is paginated and onboarding shows up to 100 books.
+
+## Changing the app
+
+For a new feedback signal, first write a test in tests/test_bookmatch.py. Add the field and constraint in interactions/models.py, run `python manage.py makemigrations interactions` and `python manage.py migrate`, then update the POST handler, template and service weight function. To experiment with another algorithm, preserve the service's ordered book IDs and replace the scoring call in recommendations/service.py. Compare against the existing tests before changing the UI.
+
+Run `python manage.py test`, `python manage.py check` and `python manage.py makemigrations --check`. The suite creates and destroys a separate test database. Keep .env, .venv and .pgdata out of Git. For public deployment disable DEBUG, configure allowed hosts and HTTPS, collect and serve static files, use a production application server, review cover usage and run `python manage.py check --deploy`.

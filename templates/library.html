@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<h1>My Library</h1><div class="filters">{% for key,label in shelves %}<a class="button {% if key == selected %}primary{% endif %}" href="?shelf={{ key }}">{{ label }}</a>{% endfor %}</div>
+<div class="grid">{% for book in books %}{% include "card.html" %}{% empty %}<div class="empty">Nothing on this shelf yet. <a href="/browse/">Find a book</a></div>{% endfor %}</div>
+{% endblock %}

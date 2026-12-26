@@ -1,0 +1,8 @@
+.venv/
+.env
+.pgdata/
+__pycache__/
+*.pyc
+.DS_Store
+staticfiles/
+static/covers/

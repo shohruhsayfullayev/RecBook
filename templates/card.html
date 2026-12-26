@@ -1,0 +1,4 @@
+<a class="card" href="{% url 'detail' book.pk %}">
+<span class="cover" aria-hidden="true"><span>{{ book.title }}</span><img loading="lazy" src="{{ book.cover }}" alt="{{ book.title }}"></span>
+<strong>{{ book.title }}</strong><small>{{ book.author }}</small>
+</a>

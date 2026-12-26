@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="panel">
+<h1>{% if signup %}Create account{% else %}Welcome back{% endif %}</h1>
+<form method="post">{% csrf_token %}{{ form.as_div }}
+<button class="primary">{% if signup %}Get started{% else %}Sign in{% endif %}</button></form>
+{% if signup %}Already a member? <a href="/login/">Sign in</a>{% else %}New to BookMatch? <a href="/register/">Create account</a>{% endif %}
+</div>{% endblock %}
