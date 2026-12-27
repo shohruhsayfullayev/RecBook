@@ -1,24 +1,26 @@
-{% extends "base.html" %}{% block title %}{{ book.title }} · BookMatch{% endblock %}{% block content %}
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ book.title }} · BookMatch{% endblock %}{% block content %}
 <div class="detail">
 {% include "cover.html" %}
 <section>
-<div class="eyebrow">{{ book.tags|join:" · " }}</div>
-<h1 lang="{{ book.language }}">{{ book.title }}</h1><div class="meta">{{ book.author }} · <a href="/browse/?language={{ book.language }}">{{ book.get_language_display }}</a> {% if book.year %} · {{ book.year }}{% endif %}{% if book.average %} · ★ {{ book.average|floatformat:1 }} / 5 ({{ book.votes }}){% endif %}</div>
-<p lang="{{ book.language }}">{{ book.description|default:"No synopsis available." }}</p>
+<div class="eyebrow">{% for tag in book.tags %}{% translate tag %}{% if not forloop.last %} · {% endif %}{% endfor %}</div>
+<h1 lang="{{ book.language }}">{{ book.title }}</h1><div class="meta">{{ book.author }} · <a href="/browse/?language={{ book.language }}">{% translate book.get_language_display %}</a> {% if book.year %} · {{ book.year }}{% endif %}{% if book.average %} · ★ {{ book.average|floatformat:1 }} / 5 ({{ book.votes }}){% endif %}</div>
+<p lang="{{ book.synopsis_language }}">{% if book.synopsis %}{{ book.synopsis }}{% else %}{% translate 'No synopsis available.' %}{% endif %}</p>
 <div class="reason">{% if book.score != None %}<b>{{ book.score|floatformat:3 }} cosine similarity</b> · {% endif %}{{ reason }}</div>
 {% if user.is_authenticated %}
 <form method="post" class="actions" action="{% url 'update' book.pk %}">{% csrf_token %}
-<select name="value" aria-label="Reading status"><option value="">Off shelf</option>{% for key,label in shelves %}<option value="{{ key }}" {% if f.shelf == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
-<button name="action" value="shelf">Update shelf</button>
-{% if not f.shelf %}<button class="primary" name="action" value="save">+ Want to Read</button>{% endif %}
+<select name="value" aria-label="{% translate 'Reading status' %}"><option value="">{% translate 'Off shelf' %}</option>{% for key,label in shelves %}<option value="{{ key }}" {% if f.shelf == key %}selected{% endif %}>{% translate label %}</option>{% endfor %}</select>
+<button name="action" value="shelf">{% translate 'Update shelf' %}</button>
+{% if not f.shelf %}<button class="primary" name="action" value="save">+ {% translate 'Want to Read' %}</button>{% endif %}
 </form>
 <form method="post" class="actions" action="{% url 'update' book.pk %}">{% csrf_token %}
-<button name="action" value="favorite" aria-pressed="{{ f.favorite|yesno:'true,false,false' }}">♥ Favorite</button>
-<button name="action" value="like" aria-pressed="{% if f.opinion == 1 %}true{% else %}false{% endif %}">Like</button>
-<button name="action" value="dislike" aria-pressed="{% if f.opinion == -1 %}true{% else %}false{% endif %}">Dislike</button>
+<button name="action" value="favorite" aria-pressed="{{ f.favorite|yesno:'true,false,false' }}">♥ {% translate 'Favorite' %}</button>
+<button name="action" value="like" aria-pressed="{% if f.opinion == 1 %}true{% else %}false{% endif %}">{% translate 'Like' %}</button>
+<button name="action" value="dislike" aria-pressed="{% if f.opinion == -1 %}true{% else %}false{% endif %}">{% translate 'Dislike' %}</button>
 </form>
 <form method="post" class="actions stars" action="{% url 'update' book.pk %}">{% csrf_token %}<input type="hidden" name="action" value="rating">
-Your rating {% for star in stars %}<button name="value" value="{{ star }}" aria-label="{{ star }} stars" {% if f.rating >= star %}class="lit"{% endif %}>★</button>{% endfor %}{% if f.rating %}<button name="value" value="clear">Clear</button>{% endif %}</form>
-{% else %}<a class="primary" href="/login/?next={{ request.path }}">Sign in to save and rate</a>{% endif %}
-<p>{% if book.source_url %}<a href="{{ book.source_url }}">View edition ↗</a>{% else %}<a href="https://openlibrary.org/isbn/{{ book.isbn }}">View on Open Library ↗</a>{% endif %}</p></section></div>
+{% translate "Your rating" %} {% for star in stars %}<button name="value" value="{{ star }}" aria-label="{% blocktranslate %}Rate {{ star }} out of 5{% endblocktranslate %}" {% if f.rating >= star %}class="lit"{% endif %}>★</button>{% endfor %}{% if f.rating %}<button name="value" value="clear">{% translate 'Clear' %}</button>{% endif %}</form>
+{% else %}<a class="primary" href="/login/?next={{ request.path }}">{% translate 'Sign in to save and rate' %}</a>{% endif %}
+<p>{% if book.source_url %}<a href="{{ book.source_url }}">{% translate 'View edition' %} ↗</a>{% else %}<a href="https://openlibrary.org/isbn/{{ book.isbn }}">{% translate 'View on Open Library' %} ↗</a>{% endif %}</p></section></div>
 {% include "rows.html" %}{% endblock %}

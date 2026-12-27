@@ -171,3 +171,47 @@ label:has(:checked) .cover{outline:3px solid var(--accent)}
 .jacket svg{width:38%;height:auto;stroke-width:1.2}
 .poster{aspect-ratio:2/3}
 .poster .cover{width:100%}
+
+/* The locale menu works with native disclosure and form controls. */
+.locale{position:relative;z-index:8;flex:none}
+.locale summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;font-weight:600;padding:9px 2px}
+.locale summary::-webkit-details-marker{display:none}
+.locale summary:hover,.locale[open] summary,.locale [aria-current]{color:var(--accent)}
+.locale summary svg{width:17px}
+.locale form{position:absolute;right:-10px;top:100%;padding:6px;width:154px;background:#202124;border:1px solid #ffffff20;border-radius:12px;box-shadow:0 10px 35px #0007}
+.locale button{width:100%;justify-content:space-between;background:transparent;border:0;padding:10px 12px}
+.locale button:hover,.locale button:focus-visible{background:#ffffff10}
+nav,.signin{white-space:nowrap}
+.intro p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:1100px){
+ header{gap:1.6vw}
+ nav{gap:1.6vw;margin:0}
+ .search{min-width:0}
+ .intro .actions{gap:8px}
+ .intro button,.intro .actions>*:not(form){padding-inline:12px;font-size:13px}
+}
+@media(min-width:761px) and (max-width:960px){
+ header{padding-inline:2.5vw}
+ .search{flex:1;padding-inline:9px}
+ .signin{padding:7px 10px}
+ .intro h1{font-size:37px}
+ .dune h1{font-size:65px}
+}
+@media(max-width:760px){
+ header{grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 12px}
+ nav{gap:clamp(10px,4vw,30px);justify-content:center}
+ article{height:auto;min-height:495px;padding-top:135px}
+ .intro .actions{gap:6px}
+ .intro .actions>*:not(form),.intro button{padding-inline:9px;font-size:12px;min-height:42px}
+ .locale summary{gap:4px}
+}
+@media(max-width:420px){
+ header{padding-inline:3vw;gap:4px 7px}
+ .logo{font-size:16px;gap:4px}
+ .logo svg{width:23px}
+ .signin{font-size:13px;padding:6px 9px}
+ nav{font-size:13px;gap:3vw}
+ .intro button svg,.intro .actions a svg{display:none}
+ .intro h1{font-size:34px}
+ .dune h1{font-size:60px}
+}

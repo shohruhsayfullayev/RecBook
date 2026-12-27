@@ -1,10 +1,12 @@
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
+from django.views.i18n import set_language
 from accounts import views as accounts
 from books import views as books
 from interactions import views as interactions
 
 urlpatterns = [
+    path("language/", set_language, name="set_language"),
     path("", books.home, name="home"),
     path("browse/", books.browse, name="browse"),
     path("book/<int:pk>/", books.detail, name="detail"),

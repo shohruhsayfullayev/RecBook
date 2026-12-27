@@ -1,6 +1,8 @@
-{% extends "base.html" %}{% block content %}
-<div class="panel"><div class="eyebrow">Reader profile</div><h1>{{ user.username }}</h1>
-<h2>Favorite genres</h2>
-<p>{{ user.profile.genres.all|join:", "|default:"Choose your genres for better recommendations." }}</p>
-<a href="/preferences/">Edit preferences</a> · <a href="/library/">My Library</a>
-<form method="post" action="/logout/">{% csrf_token %}<button>Sign out</button></form></div>{% endblock %}
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<div class="panel"><div class="eyebrow">{% translate 'Reader profile' %}</div><h1>{{ user.username }}</h1>
+<h2>{% translate 'Favorite genres' %}</h2>
+<p>{% for genre in user.profile.genres.all %}{% translate genre.name %}{% if not forloop.last %}, {% endif %}{% empty %}{% translate 'Choose your genres for better recommendations.' %}{% endfor %}</p>
+<a href="/preferences/">{% translate 'Edit preferences' %}</a> · <a href="/library/">{% translate 'My Library' %}</a>
+<form method="post" action="/logout/">{% csrf_token %}<button>{% translate 'Sign out' %}</button></form></div>{% endblock %}

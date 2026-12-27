@@ -1,7 +1,8 @@
+{% load i18n %}
 {% for title,items in rows %}{% if items %}
 <section class="row">
 <div class="heading"><h2>{{ title }}</h2>
-<button aria-label="Previous books" class="prev"><svg><use href="#arrow"/></svg></button>
-<button aria-label="Next books" class="next"><svg><use href="#arrow"/></svg></button></div>
+<button aria-label="{% translate 'Previous books' %}" class="prev"><svg><use href="#arrow"/></svg></button>
+<button aria-label="{% translate 'Next books' %}" class="next"><svg><use href="#arrow"/></svg></button></div>
 <div class="rail">{% for book in items %}{% include "card.html" %}{% endfor %}</div>
 </section>{% endif %}{% endfor %}

@@ -1,3 +1,4 @@
+from django.utils.translation import gettext as _
 from django.db.models import Avg, Count
 from books.models import Book
 from interactions.models import Feedback
@@ -72,16 +73,25 @@ class Catalog:
 
     def reason(self, book):
         if book.score is None:
-            return "Explore the catalog by rating count. Choose your preferences to see a personal similarity score."
-        if book.common:
-            return (
-                "Matches your preferred genres: " + ", ".join(sorted(book.common)) + "."
+            return _(
+                "Explore the catalog by rating count. Choose your preferences to see a personal similarity score."
             )
+        if book.common:
+            return _("Matches your preferred genres: %(genres)s.") % {
+                "genres": ", ".join(_(g) for g in sorted(book.common))
+            }
         for liked in self.positive:
             if liked != book:
                 if liked.author == book.author:
-                    return f"By the same author as {liked.title}."
+                    return _("By the same author as %(title)s.") % {
+                        "title": liked.title
+                    }
                 shared = set(liked.tags).intersection(book.tags)
                 if shared:
-                    return f"Shares {sorted(shared)[0]} with {liked.title}."
-        return "Compared with your preferences using genre, author, keywords and description. Low or negative scores indicate little overlap or similarity to books you disliked."
+                    return _("Shares %(genre)s with %(title)s.") % {
+                        "genre": _(sorted(shared)[0]),
+                        "title": liked.title,
+                    }
+        return _(
+            "Compared with your preferences using genre, author, keywords and description. Low or negative scores indicate little overlap or similarity to books you disliked."
+        )

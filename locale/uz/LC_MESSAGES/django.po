@@ -1,0 +1,401 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BookMatch\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Discover your next read"
+msgstr "Keyingi kitobingizni toping"
+
+msgid "Home"
+msgstr "Bosh sahifa"
+
+msgid "Explore"
+msgstr "Katalog"
+
+msgid "My Library"
+msgstr "Kutubxonam"
+
+msgid "Search books or authors"
+msgstr "Kitob yoki muallifni qidirish"
+
+msgid "Search books, authors..."
+msgstr "Kitob, muallif..."
+
+msgid "Interface language"
+msgstr "Interfeys tili"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Sign in"
+msgstr "Kirish"
+
+msgid "Featured Book"
+msgstr "Tanlangan kitob"
+
+msgid "View Details"
+msgstr "Batafsil"
+
+msgid "Remove from Library"
+msgstr "Kutubxonadan olib tashlash"
+
+msgid "Add to Library"
+msgstr "Kutubxonaga qo‘shish"
+
+#, python-format
+msgid "Show %(title)s"
+msgstr "«%(title)s»ni ko‘rsatish"
+
+msgid "No new books available."
+msgstr "Hozircha yangi kitoblar yo‘q."
+
+msgid "Explore the catalog"
+msgstr "Katalogni ko‘rish"
+
+msgid "Previous books"
+msgstr "Oldingi kitoblar"
+
+msgid "Next books"
+msgstr "Keyingi kitoblar"
+
+msgid "Explore books"
+msgstr "Kitoblar katalogi"
+
+msgid "Title, author or genre"
+msgstr "Nomi, muallifi yoki janri"
+
+msgid "Language"
+msgstr "Kitob tili"
+
+msgid "All languages"
+msgstr "Barcha tillar"
+
+msgid "Genre"
+msgstr "Janr"
+
+msgid "All genres"
+msgstr "Barcha janrlar"
+
+msgid "Year"
+msgstr "Yil"
+
+msgid "Publication year"
+msgstr "Nashr yili"
+
+msgid "Search"
+msgstr "Qidirish"
+
+msgid "Reset"
+msgstr "Tozalash"
+
+msgid "No matches. Try another title or clear your filters."
+msgstr "Kitob topilmadi. Boshqa nom kiriting yoki filtrlarni tozalang."
+
+msgid "Previous"
+msgstr "Oldingi"
+
+msgid "Next"
+msgstr "Keyingi"
+
+msgid "No synopsis available."
+msgstr "Kitob tavsifi yo‘q."
+
+msgid "cosine similarity"
+msgstr "kosinus o‘xshashligi"
+
+msgid "Reading status"
+msgstr "O‘qish holati"
+
+msgid "Off shelf"
+msgstr "Javonda yo‘q"
+
+msgid "Update shelf"
+msgstr "Javonni yangilash"
+
+msgid "Want to Read"
+msgstr "O‘qimoqchiman"
+
+msgid "Currently Reading"
+msgstr "O‘qiyapman"
+
+msgid "Already Read"
+msgstr "O‘qib bo‘ldim"
+
+msgid "Favorites"
+msgstr "Sevimlilar"
+
+msgid "Favorite"
+msgstr "Sevimli"
+
+msgid "Like"
+msgstr "Yoqdi"
+
+msgid "Dislike"
+msgstr "Yoqmadi"
+
+msgid "Your rating"
+msgstr "Bahoyingiz"
+
+#, python-format
+msgid "Rate %(star)s out of 5"
+msgstr "5 dan %(star)s ball berish"
+
+msgid "Clear"
+msgstr "O‘chirish"
+
+msgid "Sign in to save and rate"
+msgstr "Saqlash va baholash uchun kiring"
+
+msgid "View edition"
+msgstr "Nashrni ko‘rish"
+
+msgid "View on Open Library"
+msgstr "Open Library’da ko‘rish"
+
+msgid "Nothing on this shelf yet."
+msgstr "Bu javonda hozircha kitob yo‘q."
+
+msgid "Find a book"
+msgstr "Kitob topish"
+
+msgid "Reader profile"
+msgstr "Kitobxon profili"
+
+msgid "Favorite genres"
+msgstr "Sevimli janrlar"
+
+msgid "Choose your genres for better recommendations."
+msgstr "Mos tavsiyalar uchun janrlarni tanlang."
+
+msgid "Edit preferences"
+msgstr "Tanlovlarni o‘zgartirish"
+
+msgid "Sign out"
+msgstr "Chiqish"
+
+msgid "What do you like to read?"
+msgstr "Nima o‘qishni yoqtirasiz?"
+
+msgid "Pick your favorite genres."
+msgstr "Sevimli janrlaringizni tanlang."
+
+msgid "Pick your favorite genres and at least three books you like."
+msgstr "Sevimli janrlaringizni va sizga yoqqan kamida uchta kitobni tanlang."
+
+msgid "Save preferences"
+msgstr "Tanlovni saqlash"
+
+msgid "Books selected"
+msgstr "Tanlangan kitoblar"
+
+msgid "Choose at least one genre."
+msgstr "Kamida bitta janrni tanlang."
+
+msgid "Choose at least one genre and three different books."
+msgstr "Kamida bitta janr va uchta turli kitobni tanlang."
+
+msgid "Create account"
+msgstr "Ro‘yxatdan o‘tish"
+
+msgid "Welcome back"
+msgstr "Qaytganingizdan xursandmiz"
+
+msgid "Get started"
+msgstr "Boshlash"
+
+msgid "Already a member?"
+msgstr "Hisobingiz bormi?"
+
+msgid "New to BookMatch?"
+msgstr "BookMatch’da yangimisiz?"
+
+msgid "Page not found"
+msgstr "Sahifa topilmadi"
+
+msgid "BookMatch unavailable"
+msgstr "BookMatch vaqtincha ishlamayapti"
+
+msgid "We couldn’t load this page."
+msgstr "Sahifani yuklab bo‘lmadi."
+
+msgid "Try the homepage again"
+msgstr "Bosh sahifaga qaytish"
+
+msgid "Invalid action"
+msgstr "Noto‘g‘ri amal"
+
+msgid "Choose 1–5 stars"
+msgstr "1 dan 5 gacha yulduz tanlang"
+
+msgid "Unknown shelf"
+msgstr "Noma’lum javon"
+
+#, python-format
+msgid "%(title)s updated"
+msgstr "«%(title)s» yangilandi"
+
+msgid "Recommended for You"
+msgstr "Siz uchun tavsiyalar"
+
+#, python-format
+msgid "Because You Liked %(title)s"
+msgstr "Sizga «%(title)s» yoqqani uchun"
+
+msgid "Based on Your Favorite Genres"
+msgstr "Sevimli janrlaringiz asosida"
+
+msgid "Popular Books"
+msgstr "Mashhur kitoblar"
+
+msgid "O‘zbekcha · Uzbek books"
+msgstr "O‘zbek tilidagi kitoblar"
+
+msgid "Русский · Russian books"
+msgstr "Rus tilidagi kitoblar"
+
+msgid "Discover Something New"
+msgstr "Yangi kitoblarni kashf eting"
+
+msgid "Your Reading List"
+msgstr "O‘qish ro‘yxatingiz"
+
+msgid "Similar Books"
+msgstr "O‘xshash kitoblar"
+
+msgid "Explore the catalog by rating count. Choose your preferences to see a personal similarity score."
+msgstr "Kitoblar baholar soni bo‘yicha saralangan. Shaxsiy o‘xshashlik ko‘rsatkichini ko‘rish uchun afzalliklaringizni belgilang."
+
+#, python-format
+msgid "Matches your preferred genres: %(genres)s."
+msgstr "Sevimli janrlaringizga mos keladi: %(genres)s."
+
+#, python-format
+msgid "By the same author as %(title)s."
+msgstr "«%(title)s» muallifining yana bir asari."
+
+#, python-format
+msgid "Shares %(genre)s with %(title)s."
+msgstr "«%(title)s» bilan umumiy janri: %(genre)s."
+
+msgid "Compared with your preferences using genre, author, keywords and description. Low or negative scores indicate little overlap or similarity to books you disliked."
+msgstr "Janr, muallif, kalit so‘zlar va tavsif tanlovlaringiz bilan solishtirildi. Past yoki manfiy natija moslik kamligini yoki sizga yoqmagan kitoblarga o‘xshashlikni bildiradi."
+
+msgid "Classics"
+msgstr "Mumtoz adabiyot"
+
+msgid "Science"
+msgstr "Ilm-fan"
+
+msgid "Psychology"
+msgstr "Psixologiya"
+
+msgid "Fantasy"
+msgstr "Fentezi"
+
+msgid "Horror"
+msgstr "Dahshat"
+
+msgid "Mystery"
+msgstr "Sirli voqealar"
+
+msgid "Detective"
+msgstr "Detektiv"
+
+msgid "Romance"
+msgstr "Ishqiy roman"
+
+msgid "Philosophy"
+msgstr "Falsafa"
+
+msgid "Historical Fiction"
+msgstr "Tarixiy roman"
+
+msgid "Science Fiction"
+msgstr "Ilmiy fantastika"
+
+msgid "Adventure"
+msgstr "Sarguzasht"
+
+msgid "Psychological Thriller"
+msgstr "Psixologik triller"
+
+msgid "English"
+msgstr "Inglizcha"
+
+msgid "O‘zbekcha"
+msgstr "O‘zbekcha"
+
+msgid "Русский"
+msgstr "Ruscha"
+
+msgid "username"
+msgstr "foydalanuvchi nomi"
+
+msgid "Username"
+msgstr "Foydalanuvchi nomi"
+
+msgid "Password"
+msgstr "Parol"
+
+msgid "Password confirmation"
+msgstr "Parolni tasdiqlash"
+
+msgid "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
+msgstr "Majburiy maydon. Ko‘pi bilan 150 ta belgi. Faqat harflar, raqamlar va @/./+/-/_ belgilaridan foydalaning."
+
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Parolingiz shaxsiy ma’lumotlaringizga juda o‘xshash bo‘lmasin."
+
+msgid "Your password can’t be a commonly used password."
+msgstr "Ko‘p ishlatiladigan parolni tanlamang."
+
+msgid "Your password can’t be entirely numeric."
+msgstr "Parol faqat raqamlardan iborat bo‘lmasin."
+
+msgid "Enter the same password as before, for verification."
+msgstr "Tasdiqlash uchun parolni qayta kiriting."
+
+msgid "The two password fields didn’t match."
+msgstr "Kiritilgan parollar mos kelmadi."
+
+msgid "This password is too common."
+msgstr "Bu parol juda ko‘p ishlatiladi."
+
+msgid "This password is entirely numeric."
+msgstr "Bu parol faqat raqamlardan iborat."
+
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "Parol ushbu ma’lumotga juda o‘xshash: %(verbose_name)s."
+
+msgid "This account is inactive."
+msgstr "Bu hisob faol emas."
+
+#, python-format
+msgid "Please enter a correct %(username)s and password. Note that both fields may be case-sensitive."
+msgstr "%(username)s va parolni to‘g‘ri kiriting. Katta va kichik harflarga e’tibor bering."
+
+msgid "A user with that username already exists."
+msgstr "Bu foydalanuvchi nomi band."
+
+msgid "This field is required."
+msgstr "Bu maydonni to‘ldiring."
+
+msgid "Enter a valid username. This value may contain only letters, numbers, and @/./+/-/_ characters."
+msgstr "Foydalanuvchi nomida faqat harflar, raqamlar va @/./+/-/_ belgilaridan foydalaning."
+
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "Parolingiz kamida %(min_length)d ta belgidan iborat bo‘lsin."
+msgstr[1] "Parolingiz kamida %(min_length)d ta belgidan iborat bo‘lsin."
+
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural "This password is too short. It must contain at least %d characters."
+msgstr[0] "Parol juda qisqa. Kamida %d ta belgi kiriting."
+msgstr[1] "Parol juda qisqa. Kamida %d ta belgi kiriting."

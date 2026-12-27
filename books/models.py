@@ -1,5 +1,15 @@
+import json
+from functools import cache
+
+from django.utils.translation import get_language
 from django.db import models
 from django.conf import settings
+
+
+@cache
+def translated_synopses():
+    with (settings.BASE_DIR / "data/synopses.json").open(encoding="utf-8") as file:
+        return json.load(file)
 
 
 class Genre(models.Model):
@@ -31,6 +41,21 @@ class Book(models.Model):
 
     def __str__(self):
         return self.title
+
+    @property
+    def synopsis_language(self):
+        language = get_language()
+        if language in translated_synopses().get(self.isbn, {}):
+            return language
+        return self.language
+
+    @property
+    def synopsis(self):
+        return (
+            translated_synopses()
+            .get(self.isbn, {})
+            .get(get_language(), self.description)
+        )
 
     @property
     def cover(self):

@@ -1,0 +1,333 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BookMatch\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Discover your next read"
+msgstr "Найдите следующую книгу"
+
+msgid "Home"
+msgstr "Главная"
+
+msgid "Explore"
+msgstr "Каталог"
+
+msgid "My Library"
+msgstr "Моя библиотека"
+
+msgid "Search books or authors"
+msgstr "Поиск книг и авторов"
+
+msgid "Search books, authors..."
+msgstr "Книги, авторы..."
+
+msgid "Interface language"
+msgstr "Язык интерфейса"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Sign in"
+msgstr "Войти"
+
+msgid "Featured Book"
+msgstr "Книга в центре внимания"
+
+msgid "View Details"
+msgstr "Подробнее"
+
+msgid "Remove from Library"
+msgstr "Убрать из библиотеки"
+
+msgid "Add to Library"
+msgstr "В библиотеку"
+
+#, python-format
+msgid "Show %(title)s"
+msgstr "Показать «%(title)s»"
+
+msgid "No new books available."
+msgstr "Пока нет новых книг."
+
+msgid "Explore the catalog"
+msgstr "Открыть каталог"
+
+msgid "Previous books"
+msgstr "Предыдущие книги"
+
+msgid "Next books"
+msgstr "Следующие книги"
+
+msgid "Explore books"
+msgstr "Каталог книг"
+
+msgid "Title, author or genre"
+msgstr "Название, автор или жанр"
+
+msgid "Language"
+msgstr "Язык книги"
+
+msgid "All languages"
+msgstr "Все языки"
+
+msgid "Genre"
+msgstr "Жанр"
+
+msgid "All genres"
+msgstr "Все жанры"
+
+msgid "Year"
+msgstr "Год"
+
+msgid "Publication year"
+msgstr "Год издания"
+
+msgid "Search"
+msgstr "Найти"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "No matches. Try another title or clear your filters."
+msgstr "Ничего не найдено. Введите другое название или сбросьте фильтры."
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "No synopsis available."
+msgstr "Описание отсутствует."
+
+msgid "cosine similarity"
+msgstr "косинусное сходство"
+
+msgid "Reading status"
+msgstr "Статус чтения"
+
+msgid "Off shelf"
+msgstr "Вне полок"
+
+msgid "Update shelf"
+msgstr "Обновить полку"
+
+msgid "Want to Read"
+msgstr "Хочу прочитать"
+
+msgid "Currently Reading"
+msgstr "Читаю"
+
+msgid "Already Read"
+msgstr "Прочитано"
+
+msgid "Favorites"
+msgstr "Избранное"
+
+msgid "Favorite"
+msgstr "В избранное"
+
+msgid "Like"
+msgstr "Нравится"
+
+msgid "Dislike"
+msgstr "Не нравится"
+
+msgid "Your rating"
+msgstr "Ваша оценка"
+
+#, python-format
+msgid "Rate %(star)s out of 5"
+msgstr "Оценить на %(star)s из 5"
+
+msgid "Clear"
+msgstr "Сбросить"
+
+msgid "Sign in to save and rate"
+msgstr "Войдите, чтобы сохранить и оценить"
+
+msgid "View edition"
+msgstr "Об издании"
+
+msgid "View on Open Library"
+msgstr "Открыть в Open Library"
+
+msgid "Nothing on this shelf yet."
+msgstr "На этой полке пока нет книг."
+
+msgid "Find a book"
+msgstr "Найти книгу"
+
+msgid "Reader profile"
+msgstr "Профиль читателя"
+
+msgid "Favorite genres"
+msgstr "Любимые жанры"
+
+msgid "Choose your genres for better recommendations."
+msgstr "Выберите жанры для более точных рекомендаций."
+
+msgid "Edit preferences"
+msgstr "Изменить предпочтения"
+
+msgid "Sign out"
+msgstr "Выйти"
+
+msgid "What do you like to read?"
+msgstr "Что вы любите читать?"
+
+msgid "Pick your favorite genres."
+msgstr "Выберите любимые жанры."
+
+msgid "Pick your favorite genres and at least three books you like."
+msgstr "Выберите любимые жанры и хотя бы три понравившиеся книги."
+
+msgid "Save preferences"
+msgstr "Сохранить выбор"
+
+msgid "Books selected"
+msgstr "Выбрано книг"
+
+msgid "Choose at least one genre."
+msgstr "Выберите хотя бы один жанр."
+
+msgid "Choose at least one genre and three different books."
+msgstr "Выберите хотя бы один жанр и три разные книги."
+
+msgid "Create account"
+msgstr "Создать аккаунт"
+
+msgid "Welcome back"
+msgstr "С возвращением"
+
+msgid "Get started"
+msgstr "Начать"
+
+msgid "Already a member?"
+msgstr "Уже есть аккаунт?"
+
+msgid "New to BookMatch?"
+msgstr "Впервые в BookMatch?"
+
+msgid "Page not found"
+msgstr "Страница не найдена"
+
+msgid "BookMatch unavailable"
+msgstr "BookMatch недоступен"
+
+msgid "We couldn’t load this page."
+msgstr "Не удалось загрузить страницу."
+
+msgid "Try the homepage again"
+msgstr "Вернуться на главную"
+
+msgid "Invalid action"
+msgstr "Недопустимое действие"
+
+msgid "Choose 1–5 stars"
+msgstr "Выберите от 1 до 5 звёзд"
+
+msgid "Unknown shelf"
+msgstr "Неизвестная полка"
+
+#, python-format
+msgid "%(title)s updated"
+msgstr "Данные книги «%(title)s» обновлены"
+
+msgid "Recommended for You"
+msgstr "Рекомендуем вам"
+
+#, python-format
+msgid "Because You Liked %(title)s"
+msgstr "Вам понравилась книга «%(title)s»"
+
+msgid "Based on Your Favorite Genres"
+msgstr "По вашим любимым жанрам"
+
+msgid "Popular Books"
+msgstr "Популярные книги"
+
+msgid "O‘zbekcha · Uzbek books"
+msgstr "Книги на узбекском"
+
+msgid "Русский · Russian books"
+msgstr "Книги на русском"
+
+msgid "Discover Something New"
+msgstr "Откройте для себя новое"
+
+msgid "Your Reading List"
+msgstr "Ваш список для чтения"
+
+msgid "Similar Books"
+msgstr "Похожие книги"
+
+msgid "Explore the catalog by rating count. Choose your preferences to see a personal similarity score."
+msgstr "Книги упорядочены по числу оценок. Укажите свои предпочтения, чтобы увидеть персональный показатель сходства."
+
+#, python-format
+msgid "Matches your preferred genres: %(genres)s."
+msgstr "Совпадает с вашими любимыми жанрами: %(genres)s."
+
+#, python-format
+msgid "By the same author as %(title)s."
+msgstr "Ещё одна книга автора «%(title)s»."
+
+#, python-format
+msgid "Shares %(genre)s with %(title)s."
+msgstr "Общий жанр с книгой «%(title)s» — %(genre)s."
+
+msgid "Compared with your preferences using genre, author, keywords and description. Low or negative scores indicate little overlap or similarity to books you disliked."
+msgstr "Мы сравнили жанр, автора, ключевые слова и описание с вашими предпочтениями. Низкий или отрицательный балл означает мало совпадений или сходство с книгами, которые вам не понравились."
+
+msgid "Classics"
+msgstr "Классика"
+
+msgid "Science"
+msgstr "Наука"
+
+msgid "Psychology"
+msgstr "Психология"
+
+msgid "Fantasy"
+msgstr "Фэнтези"
+
+msgid "Horror"
+msgstr "Ужасы"
+
+msgid "Mystery"
+msgstr "Загадки"
+
+msgid "Detective"
+msgstr "Детектив"
+
+msgid "Romance"
+msgstr "Любовный роман"
+
+msgid "Philosophy"
+msgstr "Философия"
+
+msgid "Historical Fiction"
+msgstr "Историческая проза"
+
+msgid "Science Fiction"
+msgstr "Научная фантастика"
+
+msgid "Adventure"
+msgstr "Приключения"
+
+msgid "Psychological Thriller"
+msgstr "Психологический триллер"
+
+msgid "English"
+msgstr "Английский"
+
+msgid "O‘zbekcha"
+msgstr "Узбекский"
+
+msgid "Русский"
+msgstr "Русский"

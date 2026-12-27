@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% load i18n %}
+
 {% block content %}
 {% if spotlight %}
 <div class="hero">
@@ -6,19 +8,19 @@
 <article {% if not forloop.first %}hidden{% endif %} class="{% if book.isbn == '9780441172719' %}dune{% else %}alternate{% endif %}">
 {% if book.isbn != '9780441172719' %}<img class="blur" src="{{ book.cover }}" alt=""><div class="poster">{% include "cover.html" %}</div>{% endif %}
 <div class="intro">
-<div class="eyebrow"><svg viewBox="0 0 24 24"><path d="M10 3Q11 12 19 13 11 14 10 22 9 14 1 13 9 12 10 3Z M19 1v7m-3-3h6"/></svg>Featured Book</div>
+<div class="eyebrow"><svg viewBox="0 0 24 24"><path d="M10 3Q11 12 19 13 11 14 10 22 9 14 1 13 9 12 10 3Z M19 1v7m-3-3h6"/></svg>{% translate 'Featured Book' %}</div>
 <h1 lang="{{ book.language }}">{{ book.title }}</h1>
-<div class="meta">{{ book.author }}{% if book.year %}<i></i>{{ book.year }}{% endif %}{% if book.tags %}<i></i>{{ book.tags|last }}{% endif %}</div>
-<p lang="{{ book.language }}">{{ book.description|truncatechars:165 }}</p>
+<div class="meta">{{ book.author }}{% if book.year %}<i></i>{{ book.year }}{% endif %}{% if book.tags %}<i></i>{% with genre=book.tags|last %}{% translate genre %}{% endwith %}{% endif %}</div>
+<p lang="{{ book.synopsis_language }}">{{ book.synopsis|truncatechars:165 }}</p>
 <div class="actions">
-<a class="primary" href="{% url 'detail' book.pk %}"><svg><use href="#book"/></svg>View Details</a>
+<a class="primary" href="{% url 'detail' book.pk %}"><svg><use href="#book"/></svg>{% translate 'View Details' %}</a>
 {% if user.is_authenticated %}
-<form method="post" action="{% url 'update' book.pk %}">{% csrf_token %}<input type="hidden" name="origin" value="home"><button name="action" value="save"><svg><use href="#bookmark"/></svg>{% if book.feedback.shelf %}Remove from Library{% else %}Add to Library{% endif %}</button></form>
-{% else %}<a class="button" href="/login/?next=/book/{{ book.pk }}/"><svg><use href="#bookmark"/></svg>Add to Library</a>{% endif %}
+<form method="post" action="{% url 'update' book.pk %}">{% csrf_token %}<input type="hidden" name="origin" value="home"><button name="action" value="save"><svg><use href="#bookmark"/></svg>{% if book.feedback.shelf %}{% translate 'Remove from Library' %}{% else %}{% translate 'Add to Library' %}{% endif %}</button></form>
+{% else %}<a class="button" href="/login/?next=/book/{{ book.pk }}/"><svg><use href="#bookmark"/></svg>{% translate 'Add to Library' %}</a>{% endif %}
 </div></div>
 </article>{% endfor %}
-<div class="dots">{% for book in spotlight %}<button aria-label="Show {{ book.title }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}</div>
+<div class="dots">{% for book in spotlight %}<button aria-label="{% blocktranslate with title=book.title %}Show {{ title }}{% endblocktranslate %}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}</div>
 </div>
-{% else %}<div class="empty">No new books available. <a href="/browse/">Explore the catalog</a></div>{% endif %}
+{% else %}<div class="empty">{% translate 'No new books available.' %} <a href="/browse/">{% translate 'Explore the catalog' %}</a></div>{% endif %}
 {% include "rows.html" %}
 {% endblock %}

@@ -1,1 +1,3 @@
-{% extends "base.html" %}{% block content %}<div class="empty"><h1>Page not found</h1><a href="/browse/">Explore the catalog</a></div>{% endblock %}
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}<div class="empty"><h1>{% translate 'Page not found' %}</h1><a href="/browse/">{% translate 'Explore the catalog' %}</a></div>{% endblock %}

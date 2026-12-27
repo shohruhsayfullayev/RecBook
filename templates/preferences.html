@@ -1,12 +1,14 @@
-{% extends "base.html" %}{% block content %}
-<h1>What do you like to read?</h1>
-<p>Pick your favorite genres{% if not profile %} and at least three books you like{% endif %}.</p>
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{% translate 'What do you like to read?' %}</h1>
+<p>{% if profile %}{% translate 'Pick your favorite genres.' %}{% else %}{% translate 'Pick your favorite genres and at least three books you like.' %}{% endif %}</p>
 <form method="post">{% csrf_token %}
 {% if error %}<p class="errorlist">{{ error }}</p>{% endif %}
-<div class="filters">{% for g in genres %}<label class="button"><input type="checkbox" name="genres" value="{{ g.id }}" {% if g.id in selected %}checked{% endif %}>{{ g }}</label>{% endfor %}</div>
+<div class="filters">{% for g in genres %}<label class="button"><input type="checkbox" name="genres" value="{{ g.id }}" {% if g.id in selected %}checked{% endif %}>{% translate g.name %}</label>{% endfor %}</div>
 {% if not profile %}
 <div class="grid">{% for book in books %}
 <label class="card">{% include "cover.html" %}<input type="checkbox" name="books" value="{{ book.id }}" {% if book.id in picks %}checked{% endif %}> {{ book.title }}</label>
 {% endfor %}</div>{% endif %}
-<div class="sticky"><button class="primary">Save preferences</button> <output></output></div>
+<div class="sticky"><button class="primary">{% translate 'Save preferences' %}</button> {% if not profile %}<span>{% translate 'Books selected' %}</span> <output aria-live="polite"></output>{% endif %}</div>
 </form>{% endblock %}

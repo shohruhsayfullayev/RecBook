@@ -1,3 +1,4 @@
+from django.utils.translation import gettext as _
 from django.core.paginator import Paginator
 from django.db.models import Func, Q, Value
 from django.http import Http404
@@ -16,30 +17,35 @@ def home(request):
     seeds = {book.pk for book in catalog.positive}
     suggestions = [b for b in catalog.ranked if b.pk not in seeds]
     if catalog.ranked and catalog.ranked[0].score is not None:
-        rows.append(("Recommended for You", suggestions))
+        rows.append((_("Recommended for You"), suggestions))
     if catalog.positive:
         liked = catalog.positive[0]
-        rows.append((f"Because You Liked {liked.title}", catalog.similar(liked)))
+        rows.append(
+            (
+                _("Because You Liked %(title)s") % {"title": liked.title},
+                catalog.similar(liked),
+            )
+        )
     rows.extend(
         [
             (
-                "Based on Your Favorite Genres",
+                _("Based on Your Favorite Genres"),
                 [b for b in suggestions if b.common],
             ),
             (
-                "Popular Books",
+                _("Popular Books"),
                 [b for b in catalog.popular if b.openlibrary_count + b.votes],
             ),
             (
-                "O‘zbekcha · Uzbek books",
+                _("O‘zbekcha · Uzbek books"),
                 [b for b in catalog.ranked if b.language == Book.Language.UZBEK],
             ),
             (
-                "Русский · Russian books",
+                _("Русский · Russian books"),
                 [b for b in catalog.ranked if b.language == Book.Language.RUSSIAN],
             ),
             (
-                "Discover Something New",
+                _("Discover Something New"),
                 [
                     b
                     for b in reversed(catalog.popular)
@@ -47,7 +53,7 @@ def home(request):
                 ],
             ),
             (
-                "Your Reading List",
+                _("Your Reading List"),
                 [
                     b
                     for b in catalog.books
@@ -85,6 +91,11 @@ def browse(request):
         results = results.filter(language=params["language"])
     if q:
         normalized_query = search_key(Value(q))
+        matching_genres = [
+            name
+            for name in Genre.objects.values_list("name", flat=True)
+            if q.casefold() in _(name).casefold()
+        ]
         results = (
             results.alias(
                 title_key=search_key("title"),
@@ -94,6 +105,7 @@ def browse(request):
                 Q(title_key__icontains=normalized_query)
                 | Q(author_key__icontains=normalized_query)
                 | Q(genres__name__icontains=q)
+                | Q(genres__name__in=matching_genres)
             )
             .distinct()
         )
@@ -132,6 +144,6 @@ def detail(request, pk):
             shelves=Feedback.SHELVES,
             stars=range(1, 6),
             reason=catalog.reason(book),
-            rows=[("Similar Books", catalog.similar(book)[:18])],
+            rows=[(_("Similar Books"), catalog.similar(book)[:18])],
         ),
     )

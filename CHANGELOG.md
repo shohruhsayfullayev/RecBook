@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Added an English, Uzbek and Russian language menu with browser persistence and filter preservation.
+- Localized reader pages, recommendation explanations, genre search and all 52 starter summaries.
+- Added coverage for switching languages, authentication, feedback and stable rankings.
+
 ## 1.1.0
 
 - Added 10 Uzbek and 10 Russian books with native titles, summaries and edition links.

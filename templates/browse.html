@@ -1,14 +1,16 @@
-{% extends "base.html" %}{% block content %}
-<h1>Explore books</h1>
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{% translate 'Explore books' %}</h1>
 <form class="filters">
-<input placeholder="Title, author or genre" aria-label="Title, author or genre" name="q" value="{{ params.q }}">
-<select name="language" aria-label="Language">
-<option value="">All languages</option>
-{% for code,label in languages %}<option value="{{ code }}" lang="{{ code }}" {% if params.language == code %}selected{% endif %}>{{ label }}</option>{% endfor %}
+<input placeholder="{% translate 'Title, author or genre' %}" aria-label="{% translate 'Title, author or genre' %}" name="q" value="{{ params.q }}">
+<select name="language" aria-label="{% translate 'Language' %}">
+<option value="">{% translate 'All languages' %}</option>
+{% for code,label in languages %}<option value="{{ code }}"  {% if params.language == code %}selected{% endif %}>{% translate label %}</option>{% endfor %}
 </select>
-<select name="genre" aria-label="Genre"><option value="">All genres</option>{% for g in genres %}<option {% if params.genre == g.name %}selected{% endif %}>{{ g }}</option>{% endfor %}</select>
-<input type="number" min="1" max="9999" placeholder="Year" aria-label="Publication year" name="year" value="{{ params.year }}">
-<button class="primary">Search</button><a href="/browse/">Reset</a></form>
-<div class="grid">{% for book in books %}{% include "card.html" %}{% empty %}<div class="empty">No matches. Try another title or clear your filters.</div>{% endfor %}</div>
-<div class="actions">{% if books.has_previous %}<a class="button" href="?{{ params.urlencode }}&page={{ books.previous_page_number }}">Previous</a>{% endif %}{% if books.has_next %}<a class="button" href="?{{ params.urlencode }}&page={{ books.next_page_number }}">Next</a>{% endif %}</div>
+<select name="genre" aria-label="{% translate 'Genre' %}"><option value="">{% translate 'All genres' %}</option>{% for g in genres %}<option value="{{ g.name }}" {% if params.genre == g.name %}selected{% endif %}>{% translate g.name %}</option>{% endfor %}</select>
+<input type="number" min="1" max="9999" placeholder="{% translate 'Year' %}" aria-label="{% translate 'Publication year' %}" name="year" value="{{ params.year }}">
+<button class="primary">{% translate 'Search' %}</button><a href="/browse/">{% translate 'Reset' %}</a></form>
+<div class="grid">{% for book in books %}{% include "card.html" %}{% empty %}<div class="empty">{% translate 'No matches. Try another title or clear your filters.' %}</div>{% endfor %}</div>
+<div class="actions">{% if books.has_previous %}<a class="button" href="?{{ params.urlencode }}&page={{ books.previous_page_number }}">{% translate 'Previous' %}</a>{% endif %}{% if books.has_next %}<a class="button" href="?{{ params.urlencode }}&page={{ books.next_page_number }}">{% translate 'Next' %}</a>{% endif %}</div>
 {% endblock %}

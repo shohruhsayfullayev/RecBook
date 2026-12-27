@@ -1,3 +1,4 @@
+from django.utils.translation import gettext as _
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
@@ -16,12 +17,12 @@ def update(request, pk):
     action = request.POST.get("action")
     value = request.POST.get("value")
     if action not in ("like", "dislike", "favorite", "save", "rating", "shelf"):
-        return HttpResponseBadRequest("Invalid action")
+        return HttpResponseBadRequest(_("Invalid action"))
     if action == "rating" and value not in ("1", "2", "3", "4", "5", "clear"):
-        return HttpResponseBadRequest("Choose 1–5 stars")
+        return HttpResponseBadRequest(_("Choose 1–5 stars"))
     if action == "shelf" and value not in ["", *dict(Feedback.SHELVES)]:
-        return HttpResponseBadRequest("Unknown shelf")
-    f, _ = Feedback.objects.select_for_update().get_or_create(
+        return HttpResponseBadRequest(_("Unknown shelf"))
+    f, created = Feedback.objects.select_for_update().get_or_create(
         user=request.user, book=book
     )
     if action == "save":
@@ -40,7 +41,7 @@ def update(request, pk):
         if f.opinion == -1:
             f.favorite = False
     f.save()
-    messages.success(request, f"{book.title} updated")
+    messages.success(request, _("%(title)s updated") % {"title": book.title})
     if request.POST.get("origin") == "home":
         return redirect("home")
     return redirect("detail", pk=pk)

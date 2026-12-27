@@ -1,4 +1,6 @@
-{% extends "base.html" %}{% block content %}
-<h1>My Library</h1><div class="filters">{% for key,label in shelves %}<a class="button {% if key == selected %}primary{% endif %}" href="?shelf={{ key }}">{{ label }}</a>{% endfor %}</div>
-<div class="grid">{% for book in books %}{% include "card.html" %}{% empty %}<div class="empty">Nothing on this shelf yet. <a href="/browse/">Find a book</a></div>{% endfor %}</div>
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{% translate 'My Library' %}</h1><div class="filters">{% for key,label in shelves %}<a class="button {% if key == selected %}primary{% endif %}" href="?shelf={{ key }}">{% translate label %}</a>{% endfor %}</div>
+<div class="grid">{% for book in books %}{% include "card.html" %}{% empty %}<div class="empty">{% translate 'Nothing on this shelf yet.' %} <a href="/browse/">{% translate 'Find a book' %}</a></div>{% endfor %}</div>
 {% endblock %}

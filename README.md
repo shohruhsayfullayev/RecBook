@@ -15,6 +15,10 @@
 
 ## Read in three languages
 
+Use the globe in the header to choose **English**, **O‘zbekcha** or **Русский**. The choice is stored in a browser cookie for a year, including for guests. It preserves the current URL and submitted search filters. Changing the interface language reloads the page, so save any form edits first. The book language filter in Explore works independently.
+
+Navigation, forms, genres, feedback, recommendation explanations and all 52 starter summaries follow the interface language. Titles and author names retain their original spelling.
+
 | Collection | Titles | Try searching for |
 | --- | ---: | --- |
 | English | 32 | Dune |
@@ -30,7 +34,15 @@ python manage.py migrate
 python manage.py import_books data/collections.csv
 ```
 
-A fresh install loads both CSV files automatically. The interface and genre labels remain in English. The new editions use native-language summaries and share English keywords and genres with the original catalog. The ranking engine uses those shared features across languages without translating text.
+A fresh install loads both CSV files automatically. The new editions use native-language summaries and share English keywords and genres with the original catalog. The ranking engine uses those shared features across languages without translating text.
+
+### Maintaining translations
+
+Django's LocaleMiddleware reads the language cookie. The switcher in `templates/base.html` posts to Django's set_language view. Keep stable English genre names and shelf codes in queries. Translate their display labels when rendering.
+
+For interface changes, update both `locale/{uz,ru}/LC_MESSAGES/django.po` files, including dynamically translated genre and shelf names. With GNU gettext installed, run `python manage.py compilemessages -l uz -l ru -i .venv -i .pgdata` and commit the updated .mo files so fresh checkouts work immediately. Restart the server after editing translations.
+
+Add translated summaries by ISBN in `data/synopses.json`. When a translation is missing the book page shows the original summary. The recommender continues to use the original database text so switching the interface leaves scores unchanged.
 
 ## A recommendation you can trace
 

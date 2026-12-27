@@ -1,3 +1,4 @@
+from django.utils.translation import gettext as _
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
@@ -29,15 +30,17 @@ def onboarding(request):
         selected = [g.id for g in genres if str(g.id) in request.POST.getlist("genres")]
         picks = [b.id for b in books if str(b.id) in request.POST.getlist("books")]
         if selected and (profile or len(picks) >= 3):
-            profile, _ = Profile.objects.get_or_create(user=request.user)
+            profile, created = Profile.objects.get_or_create(user=request.user)
             profile.genres.set(selected)
             for pk in picks:
                 Feedback.objects.update_or_create(
                     user=request.user, book_id=pk, defaults={"opinion": 1}
                 )
             return redirect("home")
-        error = "Choose at least one genre" + (
-            "." if profile else " and three different books."
+        error = (
+            _("Choose at least one genre.")
+            if profile
+            else _("Choose at least one genre and three different books.")
         )
     return render(
         request,

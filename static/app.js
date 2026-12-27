@@ -29,9 +29,21 @@ dots.forEach((button, i) => {
     });
   };
 });
+const locale = document.querySelector('.locale');
+if (locale) {
+  document.addEventListener('click', event => {
+    if (!locale.contains(event.target)) locale.open = false;
+  });
+  locale.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      locale.open = false;
+      locale.querySelector('summary').focus();
+    }
+  });
+}
 const output = document.querySelector('output');
 if (output && document.querySelector('[name=books]')) {
-  const count = () => output.value = document.querySelectorAll('[name=books]:checked').length + ' books selected';
+  const count = () => output.value = document.querySelectorAll('[name=books]:checked').length;
   document.addEventListener('change', count);
   count();
 }

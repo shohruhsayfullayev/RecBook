@@ -1,1 +1,2 @@
-<!doctype html><html lang="en"><title>BookMatch unavailable</title><link rel="stylesheet" href="/static/style.css"><main class="empty"><h1>We couldn’t load this page.</h1><a href="/">Try the homepage again</a></main></html>
+{% load i18n %}
+<!doctype html><html lang="{% get_current_language as lang %}{{ lang }}"><title>{% translate 'BookMatch unavailable' %}</title><link rel="stylesheet" href="/static/style.css"><main class="empty"><h1>{% translate 'We couldn’t load this page.' %}</h1><a href="/">{% translate 'Try the homepage again' %}</a></main></html>
