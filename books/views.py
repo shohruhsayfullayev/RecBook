@@ -1,5 +1,5 @@
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import Func, Q, Value
 from django.http import Http404
 from django.shortcuts import render
 from recommendations.service import Catalog
@@ -31,6 +31,14 @@ def home(request):
                 [b for b in catalog.popular if b.openlibrary_count + b.votes],
             ),
             (
+                "O‘zbekcha · Uzbek books",
+                [b for b in catalog.ranked if b.language == Book.Language.UZBEK],
+            ),
+            (
+                "Русский · Russian books",
+                [b for b in catalog.ranked if b.language == Book.Language.RUSSIAN],
+            ),
+            (
                 "Discover Something New",
                 [
                     b
@@ -58,17 +66,37 @@ def home(request):
     )
 
 
+# PostgreSQL's C locale only changes ASCII case. Map Cyrillic explicitly
+# and treat ё/е and common Uzbek apostrophe variants as equivalent.
+SEARCH_FROM = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯё'‘’ʻʼ`"
+SEARCH_TO = "абвгдеежзийклмнопрстуфхцчшщъыьэюяе"
+
+
+def search_key(field):
+    return Func(field, Value(SEARCH_FROM), Value(SEARCH_TO), function="TRANSLATE")
+
+
 def browse(request):
     params = request.GET.copy()
     page = params.pop("page", ["1"])[0]
     q = params.get("q", "").strip()
     results = Book.objects.order_by("title")
+    if params.get("language"):
+        results = results.filter(language=params["language"])
     if q:
-        results = results.filter(
-            Q(title__icontains=q)
-            | Q(author__icontains=q)
-            | Q(genres__name__icontains=q)
-        ).distinct()
+        normalized_query = search_key(Value(q))
+        results = (
+            results.alias(
+                title_key=search_key("title"),
+                author_key=search_key("author"),
+            )
+            .filter(
+                Q(title_key__icontains=normalized_query)
+                | Q(author_key__icontains=normalized_query)
+                | Q(genres__name__icontains=q)
+            )
+            .distinct()
+        )
     if params.get("genre"):
         results = results.filter(genres__name=params["genre"])
     if params.get("year"):
@@ -85,6 +113,7 @@ def browse(request):
             books=Paginator(results, 36).get_page(page),
             genres=Genre.objects.order_by("name"),
             params=params,
+            languages=Book.Language.choices,
         ),
     )
 

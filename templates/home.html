@@ -4,12 +4,12 @@
 <div class="hero">
 {% for book in spotlight %}
 <article {% if not forloop.first %}hidden{% endif %} class="{% if book.isbn == '9780441172719' %}dune{% else %}alternate{% endif %}">
-{% if book.isbn != '9780441172719' %}<img class="blur" src="{{ book.cover }}" alt=""><img class="poster" src="{{ book.cover }}" alt="">{% endif %}
+{% if book.isbn != '9780441172719' %}<img class="blur" src="{{ book.cover }}" alt=""><div class="poster">{% include "cover.html" %}</div>{% endif %}
 <div class="intro">
 <div class="eyebrow"><svg viewBox="0 0 24 24"><path d="M10 3Q11 12 19 13 11 14 10 22 9 14 1 13 9 12 10 3Z M19 1v7m-3-3h6"/></svg>Featured Book</div>
-<h1>{{ book.title }}</h1>
+<h1 lang="{{ book.language }}">{{ book.title }}</h1>
 <div class="meta">{{ book.author }}{% if book.year %}<i></i>{{ book.year }}{% endif %}{% if book.tags %}<i></i>{{ book.tags|last }}{% endif %}</div>
-<p>{{ book.description|truncatechars:165 }}</p>
+<p lang="{{ book.language }}">{{ book.description|truncatechars:165 }}</p>
 <div class="actions">
 <a class="primary" href="{% url 'detail' book.pk %}"><svg><use href="#book"/></svg>View Details</a>
 {% if user.is_authenticated %}

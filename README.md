@@ -9,9 +9,28 @@
 ## What you can do
 
 - **Personalize your home page.** Choose at least one genre and three books when you sign up. Adjust your favorite genres from your profile.
-- **Explore 32 starter books.** Search by title or author, filter by genre and year, and open a book to see a synopsis and similar titles.
+- **Explore 52 starter books.** Search by title or author, filter by language, genre and year, and open a book to see a synopsis and similar titles.
 - **Build a private library.** Move books between Want to Read, Currently Reading and Already Read. Mark favorites independently of reading progress.
 - **Shape future suggestions.** Like, dislike or rate a book from one to five stars. The next page request uses your latest feedback.
+
+## Read in three languages
+
+| Collection | Titles | Try searching for |
+| --- | ---: | --- |
+| English | 32 | Dune |
+| O‘zbekcha | 10 | O‘tkan kunlar, Cho‘lpon |
+| Русский | 10 | Мастер и Маргарита, Пушкин |
+
+The two new shelves on Home follow your ranking and exclude disliked and finished books. In Explore, choose a language to browse its entire collection. Try `otkan`, `o'tkan` or `Oʻtkan` for the same title. Russian title and author search ignores case and treats е and ё as equivalent.
+
+Already running the original version? With your environment active, upgrade using these commands.
+
+```sh
+python manage.py migrate
+python manage.py import_books data/collections.csv
+```
+
+A fresh install loads both CSV files automatically. The interface and genre labels remain in English. The new editions use native-language summaries and share English keywords and genres with the original catalog. The ranking engine uses those shared features across languages without translating text.
 
 ## A recommendation you can trace
 
@@ -96,14 +115,16 @@ Django's User has one optional Profile linked to many Genre records. Book has a 
 
 The 32 English-language starter titles were matched by ISBN through the [Open Library Search API](https://openlibrary.org/dev/docs/api/search). The CSV includes work paths for auditing, for example [Dune](https://openlibrary.org/works/OL893414W). Work-level rating counts are snapshots. To check one, request [the ISBN record](https://openlibrary.org/search.json?isbn=9780441172719&fields=key,title,author_name,first_publish_year,ratings_count). English titles, original publication years, short summaries, genres and keywords were curated separately. Years describe the work and may differ from the edition or Open Library's earliest recorded year. Meditations has no single reliable original publication year here.
 
-Local development has a disposable, Git-ignored cover cache obtained by ISBN using Open Library with an Amazon image fallback. Some scans include library stickers. Fresh checkouts and production use the [Open Library Covers API](https://openlibrary.org/dev/docs/api/covers) directly. Missing covers show the title. Use cover IDs when available and respect API limits. The desert scene is original generated artwork.
+[The collections CSV](data/collections.csv) links every Uzbek and Russian ISBN to its [Asaxiy](https://asaxiy.uz/product/otgan-kunlar) or [Eksmo](https://eksmo.ru/book/master-i-margarita-ITD1358349/) listing. Summaries and tags are editorial. No external rating counts are supplied for these editions. Some original publication years are left blank.
+
+Local development has a disposable, Git-ignored cover cache obtained by ISBN using Open Library with an Amazon image fallback. Some scans include library stickers. Fresh checkouts and production use the [Open Library Covers API](https://openlibrary.org/dev/docs/api/covers) directly. Missing covers use a typographic jacket with the title and author. Use cover IDs when available and respect API limits. The desert scene is original generated artwork.
 
 ```sh
 python manage.py import_books data/starter.csv
 python manage.py import_books /path/to/more-books.csv
 ```
 
-Use UTF-8 CSV with required isbn, title and author. Optional columns are year, genres (pipe-separated), keywords, description, ratings_count and cover_id. The work column is provenance only. Map Open Library exports into this schema before importing. Use a full row for updates since omitted optional values reset. Pandas reads 500 rows per transaction. The first valid occurrence of each normalized ISBN wins. The importer checks ISBN-13 checksums, skips missing identities, collapses whitespace, merges common genre aliases and leaves unavailable years null. Upserts preserve feedback. Different ISBNs for one work remain distinct. For large sources prefer [Open Library data dumps](https://openlibrary.org/developers/dumps).
+Use UTF-8 CSV with required isbn, title and author. Optional columns include language (`en`, `uz`, `ru`), source_url (HTTPS), year, genres (pipe-separated), keywords, description, ratings_count and cover_id. The work column is provenance only. Map Open Library exports into this schema before importing. New records default to English. Updates preserve language and source URL when omitted, but reset other unspecified optional fields. Pandas reads 500 rows per transaction. The first valid occurrence of each normalized ISBN wins. The importer checks ISBN-13 checksums, skips missing identities, collapses whitespace, merges common genre aliases and leaves unavailable years null. Upserts preserve feedback. Different ISBNs for one work remain distinct. For large sources prefer [Open Library data dumps](https://openlibrary.org/developers/dumps).
 
 ## How recommendations work
 

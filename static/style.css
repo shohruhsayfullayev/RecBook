@@ -158,3 +158,16 @@ label:has(:checked) .cover{outline:3px solid var(--accent)}
  .grid{--cols:2}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Typographic jackets remain visible when an edition has no cover image. */
+.cover{container-type:inline-size;background:#163e43;color:#ffe3ad}
+.binding-1,.binding-6{background:#57283c}
+.binding-2,.binding-7{background:#223659}
+.binding-3,.binding-8{background:#773e25}
+.binding-4,.binding-9{background:#3b3154}
+.cover .jacket{position:absolute;inset:5%;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;border:1px solid #ffe3ad80;padding:4%;gap:3%;line-height:1.12}
+.jacket em{font:500 6cqw/1.2 Georgia,serif}
+.jacket b{font:normal 12cqw/1.05 Georgia,serif;text-wrap:balance}
+.jacket svg{width:38%;height:auto;stroke-width:1.2}
+.poster{aspect-ratio:2/3}
+.poster .cover{width:100%}

@@ -6,7 +6,7 @@
 <div class="filters">{% for g in genres %}<label class="button"><input type="checkbox" name="genres" value="{{ g.id }}" {% if g.id in selected %}checked{% endif %}>{{ g }}</label>{% endfor %}</div>
 {% if not profile %}
 <div class="grid">{% for book in books %}
-<label class="card"><span class="cover"><span>{{ book.title }}</span><img loading="lazy" src="{{ book.cover }}" alt="{{ book.title }}"></span><input type="checkbox" name="books" value="{{ book.id }}" {% if book.id in picks %}checked{% endif %}> {{ book.title }}</label>
+<label class="card">{% include "cover.html" %}<input type="checkbox" name="books" value="{{ book.id }}" {% if book.id in picks %}checked{% endif %}> {{ book.title }}</label>
 {% endfor %}</div>{% endif %}
 <div class="sticky"><button class="primary">Save preferences</button> <output></output></div>
 </form>{% endblock %}

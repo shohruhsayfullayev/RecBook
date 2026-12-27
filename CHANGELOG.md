@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Added 10 Uzbek and 10 Russian books with native titles, summaries and edition links.
+- Added language shelves, an Explore filter and search normalization for Cyrillic and Uzbek apostrophes.
+- Added typographic jackets for missing cover art and integration tests for multilingual discovery.
+- Existing installations should migrate and run `python manage.py import_books data/collections.csv`.
+
 ## 1.0.0
 
 - Added Django accounts, onboarding, editable genre preferences and private reading shelves.

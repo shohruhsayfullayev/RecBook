@@ -10,6 +10,15 @@ class Genre(models.Model):
 
 
 class Book(models.Model):
+    class Language(models.TextChoices):
+        ENGLISH = "en", "English"
+        UZBEK = "uz", "O‘zbekcha"
+        RUSSIAN = "ru", "Русский"
+
+    language = models.CharField(
+        max_length=2, choices=Language.choices, default=Language.ENGLISH
+    )
+    source_url = models.URLField(blank=True)
     isbn = models.CharField(max_length=13, unique=True)
     title = models.CharField(max_length=350)
     author = models.CharField(max_length=250)

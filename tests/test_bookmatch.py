@@ -131,7 +131,7 @@ class ReaderTests(TestCase):
     def test_import_idempotent(self):
         self.update("like")
         call_command("import_books")
-        self.assertEqual(Book.objects.count(), 32)
+        self.assertEqual(Book.objects.count(), 52)
         self.assertEqual(Feedback.objects.get().book, self.dune)
 
     def test_guest_pages_and_protected_writes(self):
@@ -164,4 +164,63 @@ class ReaderTests(TestCase):
         self.assertEqual(self.dune.title, "Dune")
         self.assertEqual(list(self.dune.genres.all()), [self.genre])
         self.assertIsNone(self.dune.year)
-        self.assertEqual(Book.objects.count(), 32)
+        self.assertEqual(Book.objects.count(), 52)
+
+    def test_collections_and_sources(self):
+        for language, size in [("en", 32), ("uz", 10), ("ru", 10)]:
+            response = self.client.get("/browse/", {"language": language})
+            books = list(response.context["books"])
+            self.assertEqual(len(books), size)
+            self.assertTrue(all(b.language == language for b in books))
+            if language != "en":
+                for b in books:
+                    self.assertTrue(b.source_url.startswith("https://"))
+                detail = self.client.get(reverse("detail", args=[books[0].pk]))
+                self.assertContains(detail, books[0].source_url)
+                self.assertContains(detail, books[0].get_language_display())
+
+    def test_multilingual_queries(self):
+        for q, title, language in [
+            ("пушкин", "Евгений Онегин", "ru"),
+            ("МЕРТВЫЕ", "Мёртвые души", "ru"),
+            ("O'tkan", "O‘tkan kunlar", "uz"),
+            ("otkan", "O‘tkan kunlar", "uz"),
+            ("oʻtkir", "Dunyoning ishlari", "uz"),
+            ("G’afur", "Shum bola", "uz"),
+        ]:
+            with self.subTest(query=q):
+                response = self.client.get("/browse/", {"q": q, "language": language})
+                self.assertIn(title, [b.title for b in response.context["books"]])
+        response = self.client.get(
+            "/browse/",
+            {
+                "language": "ru",
+                "q": "ПУШКИН",
+                "genre": "Historical Fiction",
+                "year": 1836,
+            },
+        )
+        self.assertEqual(
+            [b.title for b in response.context["books"]], ["Капитанская дочка"]
+        )
+
+    def test_language_shelves_respect_exclusions(self):
+        for code, label in [
+            ("uz", "O‘zbekcha · Uzbek books"),
+            ("ru", "Русский · Russian books"),
+        ]:
+            first, second = Book.objects.filter(language=code)[:2]
+            Feedback.objects.create(user=self.user, book=first, opinion=-1)
+            Feedback.objects.create(user=self.user, book=second, shelf="read")
+            row = dict(self.client.get("/").context["rows"])[label]
+            self.assertEqual(len(row), 8)
+            self.assertTrue(all(b.language == code for b in row))
+            self.assertNotIn(first, row)
+            self.assertNotIn(second, row)
+
+    def test_collection_only_import(self):
+        from django.conf import settings
+
+        call_command("import_books", settings.BASE_DIR / "data/collections.csv")
+        self.assertEqual(Book.objects.count(), 52)
+        self.assertEqual(Book.objects.filter(language="en").count(), 32)

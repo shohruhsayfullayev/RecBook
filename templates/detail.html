@@ -1,10 +1,10 @@
 {% extends "base.html" %}{% block title %}{{ book.title }} · BookMatch{% endblock %}{% block content %}
 <div class="detail">
-<div class="cover"><span>{{ book.title }}</span><img src="{{ book.cover }}" alt="{{ book.title }}"></div>
+{% include "cover.html" %}
 <section>
 <div class="eyebrow">{{ book.tags|join:" · " }}</div>
-<h1>{{ book.title }}</h1><div class="meta">{{ book.author }} {% if book.year %} · {{ book.year }}{% endif %}{% if book.average %} · ★ {{ book.average|floatformat:1 }} / 5 ({{ book.votes }}){% endif %}</div>
-<p>{{ book.description|default:"No synopsis available." }}</p>
+<h1 lang="{{ book.language }}">{{ book.title }}</h1><div class="meta">{{ book.author }} · <a href="/browse/?language={{ book.language }}">{{ book.get_language_display }}</a> {% if book.year %} · {{ book.year }}{% endif %}{% if book.average %} · ★ {{ book.average|floatformat:1 }} / 5 ({{ book.votes }}){% endif %}</div>
+<p lang="{{ book.language }}">{{ book.description|default:"No synopsis available." }}</p>
 <div class="reason">{% if book.score != None %}<b>{{ book.score|floatformat:3 }} cosine similarity</b> · {% endif %}{{ reason }}</div>
 {% if user.is_authenticated %}
 <form method="post" class="actions" action="{% url 'update' book.pk %}">{% csrf_token %}
@@ -20,5 +20,5 @@
 <form method="post" class="actions stars" action="{% url 'update' book.pk %}">{% csrf_token %}<input type="hidden" name="action" value="rating">
 Your rating {% for star in stars %}<button name="value" value="{{ star }}" aria-label="{{ star }} stars" {% if f.rating >= star %}class="lit"{% endif %}>★</button>{% endfor %}{% if f.rating %}<button name="value" value="clear">Clear</button>{% endif %}</form>
 {% else %}<a class="primary" href="/login/?next={{ request.path }}">Sign in to save and rate</a>{% endif %}
-<p><a href="https://openlibrary.org/isbn/{{ book.isbn }}">View on Open Library ↗</a></p></section></div>
+<p>{% if book.source_url %}<a href="{{ book.source_url }}">View edition ↗</a>{% else %}<a href="https://openlibrary.org/isbn/{{ book.isbn }}">View on Open Library ↗</a>{% endif %}</p></section></div>
 {% include "rows.html" %}{% endblock %}
