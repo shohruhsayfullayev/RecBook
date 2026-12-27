@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BookMatch\n"
+"Project-Id-Version: RecBook\n"
 "Language: uz\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -210,14 +210,14 @@ msgstr "Boshlash"
 msgid "Already a member?"
 msgstr "Hisobingiz bormi?"
 
-msgid "New to BookMatch?"
-msgstr "BookMatch’da yangimisiz?"
+msgid "New to RecBook?"
+msgstr "RecBook’da yangimisiz?"
 
 msgid "Page not found"
 msgstr "Sahifa topilmadi"
 
-msgid "BookMatch unavailable"
-msgstr "BookMatch vaqtincha ishlamayapti"
+msgid "RecBook unavailable"
+msgstr "RecBook vaqtincha ishlamayapti"
 
 msgid "We couldn’t load this page."
 msgstr "Sahifani yuklab bo‘lmadi."

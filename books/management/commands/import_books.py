@@ -20,7 +20,7 @@ def number(value):
 
 
 class Command(BaseCommand):
-    help = "Load a BookMatch CSV by ISBN-13, in batches"
+    help = "Load a RecBook CSV by ISBN-13, in batches"
 
     def add_arguments(self, parser):
         parser.add_argument("path", nargs="?", default=None)

@@ -3,7 +3,7 @@
 {% get_current_language as ui_language %}
 <html lang="{{ ui_language }}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{% block title %}BookMatch · {% translate 'Discover your next read' %}{% endblock %}</title>
+<title>{% block title %}RecBook · {% translate 'Discover your next read' %}{% endblock %}</title>
 <link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script>
 </head>
 <body>
@@ -13,7 +13,7 @@
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/></symbol>
 </svg>
 <header>
-<a class="logo" href="/"><svg viewBox="0 0 40 36" fill="currentColor" stroke="none"><path d="M1 6 9 9v18l10 7L1 28zM11 1l8 6v24l-8-6zM39 6l-8 3v18l-10 7 18-6zM29 1l-8 6v24l8-6z"/></svg>BookMatch</a>
+<a class="logo" href="/"><svg viewBox="0 0 40 36" fill="currentColor" stroke="none"><path d="M1 6 9 9v18l10 7L1 28zM11 1l8 6v24l-8-6zM39 6l-8 3v18l-10 7 18-6zM29 1l-8 6v24l8-6z"/></svg>RecBook</a>
 <nav>{% with name=request.resolver_match.url_name %}
 <a {% if name == "home" %}class="active"{% endif %} href="/">{% translate 'Home' %}</a>
 <a {% if name == "browse" %}class="active"{% endif %} href="/browse/">{% translate 'Explore' %}</a>

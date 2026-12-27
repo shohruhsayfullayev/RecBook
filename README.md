@@ -1,8 +1,8 @@
-# BookMatch
+# RecBook
 
 **A personalized book discovery app built with Django, PostgreSQL and scikit-learn.** Pick a few books you love, explore a ranked shelf, and see which authors and genres connect each suggestion to your reading history.
 
-![BookMatch's featured artwork for Dune, showing a traveler on a desert ridge at sunset](static/desert.jpg)
+![RecBook's featured artwork for Dune, showing a traveler on a desert ridge at sunset](static/desert.jpg)
 
 [Quick start](#quick-start-on-macos) · [Recommendation engine](#how-recommendations-work) · [Import books](#import-and-provenance) · [Tests](#run-the-tests) · [Roadmap](ROADMAP.md)
 
@@ -48,15 +48,15 @@ Add translated summaries by ISBN in `data/synopses.json`. When a translation is 
 
 Imagine a reader whose only signal is a like for *Dune*. With the starter catalog, *Dune Messiah* ranks first among new recommendations. Both books share Frank Herbert, science fiction and terms such as “desert” and “empire”. Mark *Dune Messiah* as read and it disappears from discovery while remaining in the library and search results.
 
-You can reproduce the ranking in [the recommendation tests](tests/test_bookmatch.py). The example isolates one signal. A real reader's other preferences can change the order.
+You can reproduce the ranking in [the recommendation tests](tests/test_recbook.py). The example isolates one signal. A real reader's other preferences can change the order.
 
 ## Quick start on macOS
 
 Tested with Python 3.14 and PostgreSQL 18. No external ML service or API key is required. The following commands assume Git and Homebrew are installed. If you already run PostgreSQL, skip its installation and service startup and use an administrator role for database creation.
 
 ```sh
-git clone https://github.com/shohruhsayfullayev/BookMatch.git
-cd BookMatch
+git clone https://github.com/shohruhsayfullayev/RecBook.git
+cd RecBook
 ```
 
 ### 1. Install dependencies and create the database
@@ -68,8 +68,8 @@ brew services start postgresql@18
 python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-createuser --createdb --pwprompt bookmatch
-createdb --owner=bookmatch bookmatch
+createuser --createdb --pwprompt recbook
+createdb --owner=recbook recbook
 cp .env.example .env
 chmod 600 .env
 python -c 'import secrets; print(secrets.token_hex(48))'
@@ -90,7 +90,7 @@ python manage.py test
 ./run-local.sh
 ```
 
-Open [BookMatch](http://127.0.0.1:8000/) and select **Sign in → Create account**. Press Control-C to stop Django. Run `./run-local.sh` again to restart it with PostgreSQL running.
+Open [RecBook](http://127.0.0.1:8000/) and select **Sign in → Create account**. Press Control-C to stop Django. Run `./run-local.sh` again to restart it with PostgreSQL running.
 
 In each new terminal, activate .venv and source .env from the project root before management commands. If authentication fails, check `psql -d "$PGDATABASE" -c 'select current_user'` after loading the environment. If port 8000 is occupied, run `python manage.py runserver 127.0.0.1:8001` with PostgreSQL running.
 
@@ -182,7 +182,7 @@ Start with a small change from the [roadmap](ROADMAP.md). Run the checks above, 
 ```sh
 git status
 git diff
-git add recommendations/engine.py tests/test_bookmatch.py
+git add recommendations/engine.py tests/test_recbook.py
 git diff --staged
 git commit -m "feat: tune genre weights and test recommendation order"
 git push
@@ -190,7 +190,7 @@ git push
 
 ## Extending the app
 
-For a new feedback signal, first write a test in tests/test_bookmatch.py. Add the field and constraint in interactions/models.py, run `python manage.py makemigrations interactions` and `python manage.py migrate`, then update the POST handler, template and service weight function. To experiment with another algorithm, preserve the service's ordered book IDs and replace the scoring call in recommendations/service.py. Compare against the existing tests before changing the UI.
+For a new feedback signal, first write a test in tests/test_recbook.py. Add the field and constraint in interactions/models.py, run `python manage.py makemigrations interactions` and `python manage.py migrate`, then update the POST handler, template and service weight function. To experiment with another algorithm, preserve the service's ordered book IDs and replace the scoring call in recommendations/service.py. Compare against the existing tests before changing the UI.
 
 ### Deployment notes
 

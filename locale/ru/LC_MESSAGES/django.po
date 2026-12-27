@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BookMatch\n"
+"Project-Id-Version: RecBook\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -210,14 +210,14 @@ msgstr "Начать"
 msgid "Already a member?"
 msgstr "Уже есть аккаунт?"
 
-msgid "New to BookMatch?"
-msgstr "Впервые в BookMatch?"
+msgid "New to RecBook?"
+msgstr "Впервые в RecBook?"
 
 msgid "Page not found"
 msgstr "Страница не найдена"
 
-msgid "BookMatch unavailable"
-msgstr "BookMatch недоступен"
+msgid "RecBook unavailable"
+msgstr "RecBook недоступен"
 
 msgid "We couldn’t load this page."
 msgstr "Не удалось загрузить страницу."

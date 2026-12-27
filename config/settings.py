@@ -63,7 +63,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.getenv("PGDATABASE", "bookmatch"),
+        "NAME": os.getenv("PGDATABASE", "recbook"),
         **{
             key: os.getenv("PG" + key, "")
             for key in ("HOST", "PORT", "USER", "PASSWORD")
