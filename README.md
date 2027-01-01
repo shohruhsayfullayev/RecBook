@@ -77,22 +77,35 @@ python -c 'import secrets; print(secrets.token_hex(48))'
 
 ### 2. Configure your environment
 
-Edit `.env` locally. Set SECRET_KEY to the generated value and PGPASSWORD to the password you selected. Use shell-safe single quotes around values. Adjust host and port if needed. Only source environment files you control. The development role needs CREATEDB for Django's disposable test database. Use a separate less privileged role for deployment.
+Edit `.env` locally. Set SECRET_KEY to the generated value and PGPASSWORD to the password you selected. Use single quotes for values containing spaces. Adjust the host and port if needed. Django management commands read this file with python-dotenv. Arbitrary shell commands and variable substitutions are not evaluated. The development role needs CREATEDB for Django's disposable test database. Use a separate less privileged role for deployment.
 
 ### 3. Load the catalog and start Django
 
 ```sh
-source .env
 python manage.py migrate
 python manage.py import_books
 python manage.py check
 python manage.py test
-./run-local.sh
+python manage.py runserver
 ```
 
-Open [RecBook](http://127.0.0.1:8000/) and select **Sign in → Create account**. Press Control-C to stop Django. Run `./run-local.sh` again to restart it with PostgreSQL running.
+Open [RecBook](http://127.0.0.1:8000/) and select **Sign in → Create account**. Press Control-C to stop Django.
 
-In each new terminal, activate .venv and source .env from the project root before management commands. If authentication fails, check `psql -d "$PGDATABASE" -c 'select current_user'` after loading the environment. If port 8000 is occupied, run `python manage.py runserver 127.0.0.1:8001` with PostgreSQL running.
+### Daily startup
+
+Run these commands from the repository root in a new terminal. If your terminal already activates the virtual environment, only the last line is needed.
+
+```sh
+source .venv/bin/activate
+python manage.py runserver
+```
+
+Existing checkouts should first run `python -m pip install -r requirements.txt` once in their virtual environment to install python-dotenv. The shortcut `./run-local.sh` uses the same startup code. If port 8000 is occupied, stop the previous development server or run `python manage.py runserver 8001`.
+
+- `manage.py` reads the project’s .env without requiring `source .env`. For runserver, the file wins over conflicting shell settings. For other management commands, existing environment variables take precedence. WSGI and ASGI deployment settings are unchanged.
+- Set `DEBUG=1` for local development so Django serves CSS, JavaScript and images. Keep debug disabled in production.
+- For an existing private cluster in .pgdata, set `PGHOST=.pgdata` and `PGPORT=55439`. The original `PGHOST="$PWD/.pgdata"` also works. With debug enabled, runserver checks this cluster with `pg_ctl` and starts it on a private Unix socket if stopped. PostgreSQL tools must be on PATH. The database stays running after Django stops.
+- For a separately managed PostgreSQL server, keep its configured host and port and start it independently. No database is created, migrated or seeded by runserver.
 
 ## Project architecture
 
@@ -165,7 +178,7 @@ Only the catalog index is cached, keyed by document content. Each new request re
 
 ## Run the tests
 
-With the virtual environment active and `.env` loaded, run these checks before pushing changes.
+With the virtual environment active and `.env` configured, run these checks before pushing changes.
 
 ```sh
 python manage.py check

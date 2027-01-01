@@ -7,6 +7,9 @@ import sys
 
 def main():
     """Run administrative tasks."""
+    from config.local import configure
+
+    configure(sys.argv[1] if len(sys.argv) > 1 else None)
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
     try:
         from django.core.management import execute_from_command_line

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Made `python manage.py runserver` load the project’s .env and start a stopped private development database. Existing installations need to install the updated requirements once.
+
 ## 1.2.0
 
 - Added an English, Uzbek and Russian language menu with browser persistence and filter preservation.
